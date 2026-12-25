@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Checkout Doctor | Merchant sandbox</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#F4F7FB;font-family:Inter,"Avenir Next",Arial;color:#192839}main{max-width:1440px;margin:auto}svg{display:block;width:100%}g[role]{cursor:pointer}g[role]:hover rect,g[role]:focus rect{stroke:#10bba0;stroke-width:3}footer{padding:18px;text-align:center;font-size:14px}button{border:1px solid #bdcddd;color:#18375e;padding:10px;background:white;border-radius:6px;cursor:pointer}@media(max-width:800px){main{min-width:930px}}button:hover{color:#305eff;border-color:#305eff}summary{color:#244cce;font-weight:600}button{font:inherit;font-weight:600;color:#305eff;margin:0 4px}input{accent-color:#305eff}</style>
-<main id="app"></main><footer><details style="max-width:980px;margin:0 auto 14px;background:white;padding:14px"><summary style="cursor:pointer">Test the model with your own evidence</summary><p>Select observed signals to see how the local classifier changes its recommendation. This lab cannot apply changes.</p><div id="lab"></div><p id="answer" aria-live="polite"></p></details>Interactive sandbox · Synthetic orders · No live changes &nbsp; <button onclick="act('reset')">Restart demo</button> <button onclick="act('export')">Download audit log</button></footer>
+<style>*{box-sizing:border-box}body{margin:0;background:#F4F7FB;font-family:Inter,"Avenir Next",Arial;color:#192839}main{max-width:1440px;margin:auto}svg{display:block;width:100%}g[role]{cursor:pointer}g[role]:hover rect,g[role]:focus rect{stroke:#10bba0;stroke-width:3}footer{padding:18px;text-align:center;font-size:14px}button{border:1px solid #bdcddd;color:#18375e;padding:10px;background:white;border-radius:6px;cursor:pointer}@media(max-width:800px){main{min-width:930px}}button:hover{color:#305eff;border-color:#305eff}summary{color:#244cce;font-weight:600}button{font:inherit;font-weight:600;color:#305eff;margin:0 4px}input{accent-color:#305eff}body{background:#f4f7fc}main{max-width:1260px}#studio{background:#0c2449;color:white}#bar,#insight{max-width:1220px;margin:auto;display:flex;gap:12px;align-items:center;padding:14px 24px;flex-wrap:wrap}#story{flex:1;min-width:280px;line-height:1.45;font-size:16px}#story strong{color:#99eed0}#bar button{color:white;background:#305eff;font-weight:600;border:0;padding:12px 18px}#bar button+button{background:#233f67}#bar label{font-size:13px}#insight{font-size:15px;line-height:1.6;justify-content:space-between;background:white;border-radius:8px;border:1px solid #d8e2f0}#insight button{font-size:14px}#insight span{max-width:750px}button:disabled{opacity:.55;cursor:default}g.hint rect{stroke:#00875f;stroke-width:3}#logbook{max-width:940px;margin:20px auto;text-align:left;line-height:1.7}#logbook li{border-bottom:1px solid #e1e9f5}#logbook summary{cursor:pointer}#evidence{padding:10px;color:#365477}footer{font-size:14px}#lab{text-align:left}@media(max-width:800px){main{min-width:0;overflow:auto}svg{min-width:880px}#story{font-size:14px}#bar{padding:12px}} </style>
+<div id="studio"><div id="bar"><div id="story" aria-live="polite"></div><label><input type="checkbox" id="voice"> Read aloud</label><button id="tour" onclick="tour()">Play 90s tour</button><button onclick="stopTour();act('export')">Audit log ↓</button></div></div><main id="app"></main><section id="insight"></section><footer><details id="logbook"><summary>Decision history in this session</summary><ol id="timeline"></ol></details><details style="max-width:980px;margin:0 auto 14px;background:white;padding:14px"><summary style="cursor:pointer">Test the model with your own evidence</summary><p>Select observed signals to see how the local classifier changes its recommendation. This lab cannot apply changes.</p><div id="lab"></div><p id="answer" aria-live="polite"></p></details>Interactive sandbox · Synthetic orders · No live changes &nbsp; <button onclick="act('reset')">Restart demo</button> <button onclick="act('export')">Download audit log</button></footer>
 <script>
 function lab(){
 let x=Array.from(document.querySelectorAll('#lab input'),el=>Number(el.checked)),d=predict(x)
@@ -9,26 +9,74 @@ document.getElementById('answer').textContent=['Cart conflict likely. Require a 
 let s=0,arm=500,active=false,log=[],history=[],cause=0
 const ink='#192839',blue='#305EFF',dim='#536379',green='#00855D',red='#BA3B18',white='#fff',pale='#EBF1FF'
 const cases=[[1,1,1,0,0],[0,0,0,1,0],[1,0,0,0,1],[1,0,0,0,0]]
-// Bernoulli naive Bayes. Positive feature counts in 20 synthetic examples per class, Laplace smoothing.
+// ENGINE START
 function predict(x){
-if(x.slice(2).reduce((a,b)=>a+b)>1)return 3;let scores=[[19,17,19,1,1],[1,1,0,19,1],[17,2,0,1,19]].map(row=>row.reduce((v,n,i)=>v*(x[i]?n+1:21-n)/22,1))
-let best=scores.indexOf(Math.max(...scores))
-return scores[best]/scores.reduce((a,b)=>a+b)<.8||!x.slice(2).some(Boolean)?3:best}
+ if(x[2]+x[3]+x[4]!==1)return 3
+ const likelihood=[[19,17,19,1,1],[1,1,0,19,1],[17,2,0,1,19]].map(row=>row.reduce((v,n,i)=>v*(x[i]?n+1:21-n)/22,1))
+ const i=likelihood.indexOf(Math.max(...likelihood))
+ return likelihood[i]/likelihood.reduce((a,b)=>a+b)<.8?3:i
+}
+function eligible(x,permission,fallback){return !!(permission&&fallback&&x[0]&&x[2]&&predict(x)===0)}
+function measure(n,a,b,value){
+ const diff=(b-a)/n,delta=1.96*Math.sqrt((a/n*(1-a/n)+b/n*(1-b/n))/n)
+ return {extra:(b-a)*value,lift:diff*100,low:(diff-delta)*100,high:(diff+delta)*100}
+}
+// Exercise two click paths. The artificial upsell consumes a subset of taps.
+function replay(blocks){
+ const trace=[]
+ for(let i=0;i<10;i++){
+  const attempt=bypass=>{
+   let opened=false
+   if(typeof document==='undefined')return bypass||i>=blocks
+   const button=document.createElement('button')
+   button.addEventListener('click',event=>{if(!bypass&&i<blocks)event.stopImmediatePropagation()})
+   button.addEventListener('click',()=>{opened=true})
+   button.click();return opened
+  }
+  trace.push([attempt(false),attempt(true)])
+ }
+ return {trace,before:trace.filter(x=>x[0]).length,after:trace.filter(x=>x[1]).length}
+}
+// ENGINE END
+
+let blocks=6,permission=true,fallback=true,pair=null,rate=48,playing=false,timers=[],auto=false,reason='',ending=null
+const el=id=>document.getElementById(id),inr=n=>'₹'+n.toLocaleString('en-IN')
+function stopTour(){playing=false;timers.forEach(clearTimeout);timers=[];if('speechSynthesis' in window)window.speechSynthesis.cancel();el('tour').textContent='Play 90s tour'}
+function tour(){
+ if(playing){stopTour();render();return}
+ if(active)return
+ stopTour();playing=true;el('tour').textContent='Stop tour'
+ const steps=['reset','look','test','plan','small','approve','results','finish','case1']
+ const run=a=>{auto=true;act(a);auto=false;if(el('voice').checked&&'speechSynthesis' in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el('story').textContent);u.lang='en-IN';u.rate=1.05;window.speechSynthesis.speak(u)}}
+ run('reset');steps.slice(1).forEach((a,i)=>timers.push(setTimeout(()=>run(a),10000*(i+1))))
+ timers.push(setTimeout(()=>{stopTour();render()},90000))
+}
+function safe(){return cause===0&&pair&&eligible([1,1,Number(pair.after>pair.before),0,0],permission,fallback)}
+function outcome(){return measure(arm,arm*.32,arm*rate/100,1500)}
 function act(a){
+if(playing&&!auto)stopTour()
+if(a==='mismatch'&&s===5){reason='Price mismatch triggered automatic rollback';a='rollback'}
+if(a==='harm'&&s===5){rate=30;reason='Paid order value per click fell. Trial stopped';a='rollback'}
+if(a==='flat'&&s===5){rate=32;a='results'}
+if(a==='quiet'&&s===1){blocks=0;a='test'}
+if(a==='revoke'&&[2,3,4].includes(s)){permission=false;s=2}
+if(a==='fallback'&&[2,3,4].includes(s)){fallback=false;s=2}
+if(!active&&(a==='reset'||a==='back'||a.startsWith('case'))){blocks=6;permission=true;fallback=true;pair=null;reason='';ending=null;rate=48;arm=500}
+
 if(active&&!['rollback','finish','export','results'].includes(a))return
 if(a==='export'){let el=document.createElement('a');el.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({synthetic:true,log},null,2));el.download='checkout-audit.json';el.click();return}
-if(a==='reset'){s=0;cause=0;arm=500;history=[]}
+if(a==='reset'){s=0;cause=0;arm=500}
 if(a.startsWith('case')){cause=+a.slice(4);s=cause?7:0}
 if(a==='look')s=1
-if(a==='test'){let samples=[0,1,0,1,0,0,1,0,1,0];log.push({syntheticReplay:samples.map(open=>({original:open,bypass:1,desktop:1}))});s=2}
-if(a==='plan'&&predict(cases[cause])===0)s=3
-if(a==='small'||a==='large'){arm=a==='small'?500:1000;s=4}
-if(a==='approve'&&s===4&&!cause){s=5;active=true}
-if(a==='results'&&active)s=6
-if(a==='rollback'||a==='finish'){active=false;s=a==='finish'?9:8;history.push([a,arm])}
+if(a==='test'&&s===1){pair=replay(blocks);log.push({time:new Date().toISOString(),action:'Paired click test',...pair});s=2}
+if(a==='plan'&&s===2&&safe())s=3
+if((a==='small'||a==='large')&&[3,4].includes(s)&&safe()){arm=a==='small'?500:1000;s=4}
+if(a==='approve'&&s===4&&safe()){s=5;active=true}
+if(a==='results'&&active&&s===5)s=6
+if(a==='rollback'&&active||a==='finish'&&s===6&&active){ending=a==='finish'?outcome():null;active=false;s=a==='finish'?9:8;history.push([a,arm])}
 if(a==='send')s=10
 if(a==='back')s=cause?7:0
-log.push({result:a==='finish'?{control:arm*.32,treatment:arm*.48,extraGrossINR:arm*.16*1500}:null,time:new Date().toISOString(),scenario:cause,action:a,perArm:arm,active});render()}
+log.push({result:ending,reason,permission,fallback,time:new Date().toISOString(),scenario:cause,action:a,perArm:arm,active});render()}
 function draw(){
 let b='',line='#DFE5EE',t=(x,y,v,z=18,c=ink,w=400)=>b+='<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="'+(z>=23?"TASA Orbiter, Avenir Next, Arial":"Inter, Avenir Next, Arial")+'" font-size="'+z+'" font-weight="'+w+'">'+v+'</text>',r=(x,y,w,h,f=white,k=12)=>b+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+k+'" fill="'+f+'"/>',
 btn=(x,y,w,v,a,on=true)=>{b+='<g role="button" tabindex="0" aria-label="'+v+'" onclick="act(\''+a+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();act(\''+a+'\')}">';r(x,y,w,46,on?blue:pale,6);t(x+17,y+29,v,16,on?white:'#234BD1',600);if(x===849)b+='<path d="M1164 '+(y+23)+'h21m-8 -8 8 8 -8 8" fill="none" stroke="white" stroke-width="2"/>';b+='</g>'}
@@ -47,6 +95,8 @@ r(569,89,666,49,white,9)
 }else{r(942,94,294,37,'#DCF7EE',18);t(965,118,'Trial running • Other actions locked',15,green,700)}
 let title=['Paid orders fell 27% despite stable payment success','The drop starts in the mobile cart','Does bypassing the upsell restore checkout?','Review a temporary mobile fix','Confirm the test limits','The mobile trial is running','The trial lifted paid conversion by 16 points','','Trial stopped and original settings restored','Trial closed and results saved','Support handoff prepared'][s]
 if(s===7)title=['','Bank declines rose after checkout opened','Order records disagree with the pixel','There is too little evidence to intervene'][d]
+if(s===6&&rate===32)title='The trial found no increase in paid orders'
+if(s===2&&!safe())title='The proposed trial did not pass its checks'
 let status=s===6||s===9?'Measured':s===5?'In progress':s===7||s===10?'Review only':s===8?'Restored':s===3||s===4?'For approval':'Investigating'
 t(42,188,title,26,ink,600);r(1087,159,150,36,[6,8,9].includes(s)?'#DBF7EC':pale,18);r(1106,173,9,9,[6,8,9].includes(s)?green:blue,5);t(1125,182,status,15,[6,8,9].includes(s)?green:blue,700)
 r(41,221,764,389,line);r(42,222,762,386);r(821,221,418,389,'#CCD9FF');r(822,222,416,386)
@@ -61,17 +111,54 @@ if(!s){label('Matched 2-hour windows');r(481,252,12,12,'#ABC2FF',3);t(502,264,'U
 ;['Checkout clicks','Checkout opens','Payment attempts','Paid orders'].forEach((n,i)=>{let a=[2000,1800,1200,960][i],v=[2000,1300,880,704][i],y=326+i*71;t(70,y,n,17,ink,600);r(260,y-18,230*a/2000,9,'#ABC2FF',3);r(260,y-4,230*v/2000,10,blue,3);t(530,y,a);t(684,y,v,18,i?red:ink,700)})
 side('ORDER VALUE AT RISK','₹3,84,000',['256 fewer orders at ₹1,500','Paid conversion fell from 48%','to 35.2%. Payment success','held at 80% in both windows.','Actual recovery is unknown.'],red);next('Investigate the drop','look')}
 if(s===1){label('Evidence from 2,000 checkout clicks');row(0,'Mobile opens / 1,500 clicks','1,350 to 850',red);row(1,'Desktop opens / 500 clicks','450 to 450',green);row(2,'09:58   Storefront change','Upsell drawer enabled');row(3,'10:03   Mobile errors','Button handler blocked');row(4,'Bank health','No incident reported',green);side('LEADING HYPOTHESIS','Cart conflict',['Timing alone is weak evidence.','Run the same mobile cart with','and without the upsell in a','sandbox. No live orders or','changes to the store.']);next('Run paired test','test')}
-if(s===2){label('Replay results   /   synthetic mobile fixtures');row(0,'Current cart','4 of 10 opened',red);row(1,'Upsell bypassed','10 of 10 opened',green);row(2,'Unchanged desktop','10 of 10 opened');row(3,'Same basket and price','Verified');row(4,'Model ranking','Cart conflict first');side('DIAGNOSIS','Upsell interference',['The test supports a conflict.','A small replay cannot establish','the size of the sales impact.','Check the effect on live orders','in a limited trial.']);next('Review proposed fix','plan')}
+if(s===2&&!safe()){label('Verification checks');row(0,'Original opens',pair.before+' of 10');row(1,'Bypass opens',pair.after+' of 10');row(2,'Owner permission',permission?'Granted':'Missing');row(3,'Fallback',fallback?'Available':'Unavailable');row(4,'Decision','Block trial',red);side('TRIAL BLOCKED','Keep settings',['The evidence or permissions','do not support this change.','Prepare a review packet or','restart with a different setup.'],red);next('Prepare handoff','send')}else if(s===2){label('Replay results   /   synthetic mobile fixtures');row(0,'Current cart',pair.before+' of 10 opened',red);row(1,'Upsell bypassed',pair.after+' of 10 opened',green);row(2,'Unchanged desktop','10 of 10 opened');row(3,'Same basket and price','Verified');row(4,'Model ranking','Cart conflict first');side('DIAGNOSIS','Upsell interference',['The test supports a conflict.','A small replay cannot establish','the size of the sales impact.','Check the effect on live orders','in a limited trial.']);next('Review proposed fix','plan')}
 if(s===3||s===4){label('Bypass the upsell on mobile cart checkout');row(0,'Scope','Mobile cart only');row(1,'Permission','Owner and approved flag');row(2,'Allocation','Random, equal groups');row(3,'Automatic expiry','2 hours or sample cap');row(4,'Stop condition','Any price mismatch');side('TRIAL SIZE',arm+' per group',['Keep pricing and routing intact.','Compare against the current cart.','Stop for duplicate orders or a','drop in order value per click.','Both groups keep a working exit.']);if(s===3)next('Edit trial size','small');else next('Approve sandbox trial','approve');btn(43,637,185,'500 per group','small',arm===500);btn(240,637,190,'1,000 per group','large',arm===1000);btn(449,637,210,'Decline and refer','send',false)}
 if(s===5){label('Sandbox execution log');row(0,'Owner approval','Recorded');row(1,'Mobile cart flag','Temporary bypass');row(2,'Limit',arm+' shoppers per group');row(3,'Duplicate orders','0 observed',green);row(4,'Price differences','0 observed',green);side('GUARDRAILS','Checks passed',['The original setting is saved.','Stop now to restore it, or advance','the simulation to the sample cap.','No changes will persist beyond','the trial.'],green);next('Advance to results','results')}
-if(s===6){label('Randomised trial   /   simulated result');row(0,'Original cart',arm*.32+' / '+arm+' paid  (32%)');row(1,'Temporary bypass',arm*.48+' / '+arm+' paid  (48%)',green);row(2,'Incremental paid orders','+'+arm*.16,green);row(3,'Average paid order','₹1,500 in both groups');row(4,'95% interval for lift',arm===500?'10.0 to 22.0 points':'11.8 to 20.2 points');side('ESTIMATED EXTRA ORDER VALUE',arm===500?'₹1,20,000':'₹2,40,000',['Count the treated group only.','This is gross paid order value.','Refunds, returns and margin','still need reconciliation.','Close to restore the original flag.'],green);next('Close trial and save result','finish')}
+if(s===6){label('Randomised trial   /   simulated result');row(0,'Original cart',arm*.32+' / '+arm+' paid  (32%)');row(1,'Temporary bypass',arm*rate/100+' / '+arm+' paid  ('+rate+'%)',green);row(2,'Incremental paid orders','+'+(arm*rate/100-arm*.32),green);row(3,'Average paid order','₹1,500 in both groups');row(4,'95% interval for lift',outcome().low.toFixed(1)+' to '+outcome().high.toFixed(1)+' points');side('ESTIMATED EXTRA ORDER VALUE',inr(outcome().extra),['Count the treated group only.','This is gross paid order value.','Refunds, returns and margin','still need reconciliation.','Close to restore the original flag.'],green);next('Close trial and save result','finish')}
 if(active)btn(43,636,265,'Stop and restore settings','rollback',false)
 if(s===7){label('Alternative incident   /   '+name);row(0,'Checkout opens',d===1?'90% to 90%':d===2?'Pixel count fell 30%':'9 of 15 clicks');row(1,'Server-side orders',d===1?'Down for one bank':d===2?'Stable':'Sample too small');row(2,'Corroboration',d===1?'Bank downtime feed':d===2?'Captured payments stable':'No replay available');row(3,'Decision','Block storefront edits',red);row(4,'Next owner',['','Payments team','Analytics team','Store operator'][d]);side('SAFE HANDOFF',['','Review bank status','Repair tracking','Collect more data'][d],['Leave the cart unchanged.',...(['',['Review routing in Optimizer.','Check whether another route','can actually help this issuer.'],['Check missing browser events','against order records before','reporting financial impact.'],['Wait for more sessions and','request a controlled replay.','Withhold the loss estimate.']][d])]);next('Prepare handoff','send')}
-if(s>=8){label(s===10?'Draft only   /   no external message sent':'Audit trail   /   this session');row(0,'Incident',name);row(1,'Action',s===10?'Request investigation':s===8?'Rolled back':'Closed at sample cap');row(2,'Active changes','None');row(3,'Evidence',s===10?['Mobile replay 4/10 vs 10/10','Issuer declines and downtime','Stable server orders','Only 15 clicks'][d]:history.length+' trial records');row(4,'Next step',s===9?'Review margin and refunds':'Check cause with owner');side('MERCHANT CONTROL','Store unchanged',['Download the audit log below','to inspect actions and timing.','Switch incidents to test another','decision.']);next('Return to incident','back')}
+if(s>=8){label(s===10?'Draft only   /   no external message sent':'Audit trail   /   this session');row(0,'Incident',name);row(1,'Action',s===10?'Request investigation':s===8?'Rolled back':'Closed at sample cap');row(2,'Active changes','None');row(3,'Evidence',s===10?['Replay '+(pair?pair.before+'/10 vs '+pair.after+'/10':'pending'),'Issuer declines and downtime','Stable server orders','Only 15 clicks'][d]:history.length+' trial records');row(4,'Next step',s===9?'Review margin and refunds':'Check cause with owner');side('MERCHANT CONTROL','Store unchanged',['Download the audit log below','to inspect actions and timing.','Switch incidents to test another','decision.']);next('Return to incident','back')}
 if(!active&&![3,4].includes(s)){let step=[0,1,1,2,2,3,4,1,3,4,1][s]
 ;['Detect','Investigate','Approve','Run trial','Measure'].forEach((l,i)=>{let x=65+i*242;if(i<4)r(x+132,659,86,2,i<step?blue:'#D9E1ED',0);r(x,644,32,32,i<step?'#D3F6E9':i===step?blue:'#E6EBF4',16);t(x+11,666,''+(i+1),15,i===step?white:i<step?green:dim,700);t(x+41,666,l,16,i===step?blue:dim,600)})}
 return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" style="height:auto" font-family="Inter, Avenir Next, Arial">'+b+'</svg>'}
 if(typeof document.querySelectorAll==='function'){
 document.getElementById('lab').innerHTML=['Fewer opens','Recent change','Replay improved','Bank outage','Paid orders stable despite missing events'].map((n,i)=>'<label style="display:inline-block;padding:6px"><input type="checkbox" '+(i<3?'checked':'')+' onchange="lab()"> '+n+'</label>').join('');lab()}
-function render(){document.getElementById('app').innerHTML=draw()}render()
+function render(){
+ el('app').innerHTML=draw()
+ const prompt=[
+ 'Meera runs Aarohi Fashion. Should she pause her sale? Payment success is steady, but 256 fewer shoppers paid.',
+ 'Every missing checkout open came from mobile. An upsell went live five minutes before the first errors.',
+ safe()?'The same ten carts work when the upsell is bypassed. That supports testing a fix.':'Stop here. A missing permission, an unsafe fallback or an inconclusive test blocks the trial.',
+ 'Meera can limit the mobile test, decline it or send the evidence to support.',
+ 'Only the upsell changes. Both paths must let shoppers check out. The original settings are saved.',
+ 'The trial is reversible. Try a price mismatch to see why the system stops automatically.',
+ rate===32?'Both groups converted equally. Close without claiming any recovery.':'Each extra paid order is worth fifteen hundred rupees before refunds, returns and lost upsells.',
+ ['','A bank outage requires a different response. Leave the cart alone and check payment operations.','Server orders stayed steady. Check tracking before reporting lost sales.','Fifteen clicks are too few. Collect more evidence.'][cause],
+ reason||'Meera stopped the trial. The previous setting is restored and no recovery is claimed.',
+ 'Meera restored the original settings. Review returns and margin before making the bypass permanent.',
+ 'The handoff is a draft. No customer or support message has been sent.'
+ ]
+ el('story').innerHTML='<strong>Aarohi Fashion · Simulated case</strong> &nbsp; '+prompt[s]
+ el('tour').disabled=active&&!playing
+ const button=(a,name)=>'<button onclick="act(\''+a+'\')">'+name+'</button>'
+ let tips=[
+ 'Why the bank looks healthy • Only shoppers who attempt payment enter the 80% success rate.',
+ 'Test the opposite. What if a bypass changes nothing?',
+ pair?'Browser test • '+pair.trace.map(t=>t[0]?'✓':'×').join(' ')+' before, '+pair.after+' of 10 after. Local synthetic buttons only.':'',
+ 'Approval applies only to this trial. No live merchant settings change.',
+ 'What if the store withdraws permission?',
+ 'Stress-test the plan before accepting the result.',
+ 'Calculation • '+(arm*rate/100)+' minus '+arm*.32+' paid orders, multiplied by ₹1,500 each.',
+ 'The owner can prepare a handoff without changing checkout.',
+ 'Guardrail • No trial lift is booked after an early stop.',
+ 'Trial estimate • '+(ending?inr(ending.extra):'Pending')+' in extra gross order value. Review net margin separately.',
+ 'The local audit log preserves the decision and its evidence.'
+ ]
+ el('insight').innerHTML='<span>'+tips[s]+'</span><div>'+(s===1?button('quiet','Try no improvement'):s===2&&safe()||s===3||s===4?button('revoke','Revoke permission')+button('fallback','Remove fallback'):s===5?button('mismatch','Price mismatch')+button('flat','No lift')+button('harm','Lower sales'):!active&&s!==0?button('reset','Restart case'):'')+'</div>'
+ el('timeline').replaceChildren(...log.map(v=>{let li=document.createElement('li');li.textContent=new Date(v.time).toLocaleTimeString()+'  •  '+v.action+'  '+(v.reason||'')+(v.result?'  '+inr(v.result.extra):'');return li}))
+ const hint=el('app').querySelectorAll('g[role]')[active?0:4]
+ if(hint&&s<7)hint.classList.add('hint')
+}
+render()
+
 </script></html>

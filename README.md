@@ -1,19 +1,38 @@
 # Checkout Doctor
 
-**Why did 256 paid orders disappear when payment success stayed at 80%?** In this simulated case, the problem starts before a payment reaches the bank. A mobile upsell interferes with the checkout button.
+**Meera is deciding whether to pause a sale.** Her store received 2,000 checkout clicks, just as usual. Payment success is still 80%. Why did 256 fewer shoppers pay?
 
-An independent Razorpay Agent Studio concept by Yash Agrawal, IIM Bangalore. All merchant data is synthetic.
+A proposed Agent Studio workflow for Indian Shopify merchants using Magic Checkout. Independent concept by Yash Agrawal, IIM Bangalore. All customers, incidents and outcomes are simulated.
 
-[Product note](ProductNote.pdf) · [Illustrated flows](Flows.pdf) · [90-second demo](demo.mp4) · [Pitch deck](Pitch.pdf) · [Research and architecture](Research.pdf) · [AI build log](BuildLog.pdf)
+**[Download the complete reviewer kit](https://github.com/Yash-1853/checkout-doctor/archive/refs/heads/main.zip)** · [90-second video](demo.mp4) · [One-page product note](ProductNote.pdf) · [Illustrated flows](Flows.pdf)
 
-## Try the prototype
+Extract the ZIP and open **index.html**. Choose **Launch prototype** and **Play 90s tour**. For narration, enable **Read aloud** before playback. Prefer to explore? Follow the outlined action or interrupt the tour at any step. No installation or API key is required. GitHub displays HTML source, so open the downloaded file locally.
 
-Open [prototype.html](prototype.html), choose **Download raw file** and open the downloaded file in Chrome. It works offline. For the full review experience, choose **Code → Download ZIP**, extract it and open **index.html**. GitHub displays the HTML source in the repository.
+![Mobile cart incident in the simulated merchant dashboard](step0.png)
 
-![Checkout Doctor showing the mobile cart incident](step0.png)
+## What should Meera do?
 
-## Follow the decision
+| Try this | What changes |
+|---|---|
+| Investigate the drop → Run paired test | Compare two sets of local button clicks. An artificial upsell blocks six of ten original taps. |
+| Try no improvement | The evidence cannot support a bypass. The trial is blocked. |
+| Revoke permission or remove fallback | Even a successful replay cannot authorise a change. |
+| Choose 500 shoppers per group and approve | Advance to results or stop and restore the previous setting. |
+| Choose Price mismatch or Lower sales | The simulation reverses the change and records the reason. |
+| Choose No lift | The result is zero. A historical shortfall does not guarantee recovery. |
+| Switch to Bank outage, Tracking gap or Weak evidence | The agent leaves checkout alone and prepares a handoff. |
 
+**₹3.84 lakh at risk** is the historical gap. **₹1.20 lakh of extra paid orders** is the separate simulated treatment estimate. Neither is verified net revenue.
+
+## What changed after testing
+
+- [AI vs rules](Experiment.md) – In 400 noisy synthetic scenarios, the model made 18 false cart calls versus 12 for the guarded rule. Only the merchant can approve a trial.
+- [Five-year financial model](FinancialModel.xlsx) – The illustrative ₹88 annual contribution per store needs 5,682 stores to cover ₹5 lakh fixed costs. The estimated eligible cohort is 1,311. Start with a support-led investigation, then revisit pricing and costs.
+- [Architecture](Architecture.md) – See the local implementation, proposed integrations and limits. The sandbox never connects to a merchant account.
+
+## Review materials
+
+[Pitch](Pitch.pdf) · [Research and sources](Research.pdf) · [AI build log](BuildLog.pdf) · [Prototype source](prototype.html) · [Dataset](incidents.csv) · [Evaluation code](evaluation.js) · [Test results](results.json) · [Workflow tests](workflow.test.js)
 ```mermaid
 flowchart TD
  A["Paid orders fall"] --> B{"Where does the funnel change?"}
@@ -29,15 +48,3 @@ flowchart TD
  I -->|Sample complete| K["Estimate extra paid orders"]
  K --> J
 ```
-
-1. Choose **Mobile cart → Investigate the drop → Run paired test**. Compare 4/10 successful opens with the upsell against 10/10 without it.
-2. Select **Review proposed fix**. Limit the trial to 500 shoppers per group. Approve or decline and refer.
-3. Select **Advance to results**. Compare 240 paid orders against 160 in the control group. Close the trial and download the audit log.
-4. Run the flow again and choose **Stop and restore settings**. Then try **Bank outage**, **Tracking gap** and **Weak evidence**. All three block changes.
-5. Expand **Test the model with your own evidence** under the prototype. Contradictory evidence should make the classifier abstain.
-
-The earlier ₹3.84 lakh shortfall is an exposure estimate. The separate trial estimates ₹1.20 lakh in incremental gross order value. Neither is verified revenue.
-
-## Implementation boundaries
-
-The offline JavaScript classifier uses synthetic counts. Replays, approvals, trial outcomes and rollbacks are simulated. The prototype has no live LLM, external calls, payment credentials or production access. The research appendix describes the proposed integration and evaluation plan.
