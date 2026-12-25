@@ -1,0 +1,5 @@
+window,device,clicks,opens,attempts,paid,order_value,bank_alert,cart_change
+before,mobile,1500,1350,900,720,1500,0,0
+before,desktop,500,450,300,240,1500,0,0
+after,mobile,1500,850,580,280,1500,1,1
+after,desktop,500,450,300,240,1500,0,0

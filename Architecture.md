@@ -1,8 +1,18 @@
 # From checkout click to a merchant decision
 
+## Connected lab
+
+[lab.html](lab.html) runs entirely in the browser. The storefront and merchant panel share a temporary bypass flag. A mobile retry uses the same click handler as replay. Stopping or completing the trial clears that flag. Repeated synthetic shopper profiles determine both groups. Doubling sample size repeats profiles and provides no additional statistical evidence.
+
+The CSV parser accepts before and after aggregates for mobile and desktop. Expected opens equal current clicks times the previous device open rate. A fall of five percentage points prompts investigation. Below 200 clicks in any cell the lab holds. It also checks bank alerts, an eight-point payment success drop, impossible event counts and recent edits. These thresholds are assumptions. Imported data can never enable a trial.
+
+Rules select a route. The hand-set classifier can veto the simulated cart trial. When available, the browser language model receives aggregate facts for an optional explanation. Its text cannot change eligibility. The last 30 sample ratings can persist locally and inform the next review. They never retrain the classifier. Audit events stay in memory unless exported.
+
+## Reference dashboard
+
 The standalone [prototype](prototype.html) includes the rendering, evidence lab, click simulator, classifier, policy and session state. The browser tour advances through nine states every ten seconds. Any manual workflow action interrupts playback. Optional narration uses the browser speech engine. All inputs are fictional.
 
-## What runs
+### Reference implementation
 
 | Component | Input and output | Boundary |
 |---|---|---|

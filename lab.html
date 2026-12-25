@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout Doctor · Aarohi Fashion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#162d4d;font:15px/1.5 Inter,"Avenir Next",Arial,sans-serif}header{background:white;border-bottom:1px solid #dce4f0}nav,main{max-width:1430px;margin:auto;padding:0 3%}nav,.flex,.actions,.tabs,.aside{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{min-height:68px;gap:22px}.logo{font-size:23px;letter-spacing:-1px;font-weight:900;font-style:italic}.logo i{color:#305eff}nav small{border-left:1px solid #ced9e9;padding-left:20px}small{font-size:13px;color:#53637d}.push{margin-left:auto}.tag{color:#8a5000;background:#fff2d3;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:bold}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-.8px}h2{font-size:18px}button,select,.file{cursor:pointer;border:1px solid #d4dfef;background:white;color:#2149bd;font:inherit;font-weight:600;border-radius:7px;padding:9px 14px}button:hover,.file:hover,select:hover{border-color:#305eff}button:disabled,select:disabled{opacity:.55;cursor:default}.primary{background:#305eff;color:white;border-color:#305eff}.danger{color:#bc392c}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%}.file:focus-within,button:focus-visible{outline:3px solid #96c4fc}.heading{margin:23px 0 15px}.tabs{gap:24px;border-bottom:1px solid #d9e1ec;margin-bottom:16px}.tabs button{padding:12px 0;background:none;border-radius:0;border:0;color:#4b607d}.tabs .selected{color:#2354db;box-shadow:0 3px #305eff}.guide{background:#0c254e;color:white;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-radius:12px;margin-bottom:16px}.guide p{flex:1;min-width:240px}.guide b{color:#9bf1d6}.guide label{font-size:13px}.guide button{font-size:14px}.grid{display:grid;grid-template-columns:30fr 70fr;gap:16px}.panel{border:1px solid #dce4f1;border-radius:14px;background:white;padding:19px;min-width:0}.board{display:grid;gap:14px}.store{display:flex;flex-direction:column}.store button{width:100%;margin-top:11px}.store .buy{background:#162e2b;color:white;border:0}.store small{display:block;margin-top:8px}.msg{font-size:14px;padding:11px 12px;border-radius:7px;background:#ebf2ff}.success{background:#def7ee;color:#006443}.warn{background:#fff0e8;color:#9e3714}.actions{margin-top:14px}.actions button{font-size:14px}.aside{padding:10px 0;gap:14px;font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.metric{background:#f4f7fc;padding:12px 15px;border-radius:9px}.metric strong{display:block;font-size:clamp(18px,2vw,27px);letter-spacing:-.5px}.metric small{display:block}.ink{color:#2354db}.green{color:#007e5b}svg{display:block;width:100%}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid #ebeff6;padding:10px 6px}th{color:#52627a}summary{cursor:pointer;font-weight:600;color:#2149bd}details{margin:12px 0}details p,.body p{margin:9px 0}.body{margin-top:15px}.foot{padding:20px 0;color:#52627a;font-size:13px}.review{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.review label{display:flex;align-items:center;gap:5px}.muted{color:#52627a}input{accent-color:#305eff}#error{color:#a53a24}.hint{box-shadow:0 0 0 3px #a1d3ff}.wide{overflow:auto}.pill{border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}a{color:#2454c9}.price{font-size:20px;font-weight:700}.brand{font-family:Georgia,serif;letter-spacing:3px}.store svg{max-height:218px;margin:12px 0}.store .msg{margin-top:12px}.track{background:#e5edfa;height:5px;border-radius:8px;margin:0 0 12px}.track div{height:100%;background:#305eff;border-radius:8px}#trace{overflow-wrap:anywhere}@media(max-width:900px){.grid{grid-template-columns:1fr}.store svg{height:166px}.panel{padding:15px}.metrics{gap:5px}.metric{padding:8px}.metric small{font-size:11px}.guide label{display:none}nav{gap:12px}.tabs{gap:16px}.tabs button,button,select,.file{font-size:13px}.heading .push{margin:0}.guide{padding:14px}h1{font-size:24px}table{font-size:12px}.guide p{flex-basis:100%}.heading{gap:10px}nav small{display:none}.metric strong{font-size:17px}}@media(prefers-reduced-motion:no-preference){.track div{transition:width .35s}}
+</style>
+<header><nav><span class="logo"><i>◢</i> Razorpay</span><small>Payments &nbsp; / &nbsp; Agent Studio concept</small><span class="push tag">Simulated data</span><b>Aarohi Fashion</b></nav></header>
+<main><div class="flex heading"><h1>Checkout Doctor</h1><select class="push" id="scenario" aria-label="Incident" onchange="loadCase(this.value)"><option value="cart">Mobile upsell conflict</option><option value="healthy">Healthy checkout</option><option value="bank">Bank outage</option><option value="tracking">Tracking gap</option><option value="mixed">Conflicting signals</option><option value="upload" disabled>Imported data</option></select><button onclick="csv()">CSV template ↓</button><label class="file">Import CSV<input id="file" type="file" accept=".csv" onchange="readCSV(this)"></label></div>
+<div id="error" role="alert"></div>
+<div class="tabs" id="tabs"></div>
+<div class="guide"><p id="guide" aria-live="polite"></p><label><input type="checkbox" id="voice"> Read aloud</label><button id="tour" onclick="tour()">Play guided tour</button><button id="reset" onclick="loadCase('cart')">Reset</button></div>
+<div id="main"></div>
+<details class="panel"><summary>How to test a new incident</summary><p>Download the CSV template. Change the recorded counts, then import your file. Use synthetic, aggregated data only. Include exactly one row per device and window, integer counts, average paid order value in rupees and 0/1 flags. One shopper contributes at most one attempt and one paid order. The browser processes the file locally. Imports cannot trigger trials.</p><p>The merchant, shop and outcomes are fictional. All actions stay in the demo. No payment is collected. Browser narration is optional and uses your browser’s available voices.</p></details>
+<div class="foot">Yash Agrawal &nbsp; / &nbsp; IIM Bangalore &nbsp; / &nbsp; Independent Track 01 concept &nbsp; · &nbsp; No production integration</div></main>
+<script>
+function predict(x){
+ if(x[2]+x[3]+x[4]!==1)return 3
+ const likelihood=[[19,17,19,1,1],[1,1,0,19,1],[17,2,0,1,19]].map(row=>row.reduce((v,n,i)=>v*(x[i]?n+1:21-n)/22,1))
+ const i=likelihood.indexOf(Math.max(...likelihood))
+ return likelihood[i]/likelihood.reduce((a,b)=>a+b)<.8?3:i
+}
+// LAB ENGINE
+const flags=['cart','bank','tracking','healthy','mixed'];
+const headers='window,device,clicks,opens,attempts,paid,order_value,bank_alert,cart_change';
+function parseCSV(src){
+ const lines=src.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ if(lines.shift()?.toLowerCase()!==headers||lines.length!==4)throw Error('Use the supplied template with exactly four data rows.');
+ let data={};
+ for(let line of lines){
+  let [window,device,...nums]=line.split(',').map(v=>v.trim().toLowerCase());
+  const key=window+'_'+device;
+  if(!['before','after'].includes(window)||!['mobile','desktop'].includes(device)||data[key]||nums.length!==7||nums.some(n=>!/^\d+$/.test(n)||Number(n)>1e9))throw Error('Use each window and device once, with whole numbers from 0 to 1 billion.');
+  let [clicks,opens,attempts,paid,value,bank,change]=nums.map(Number);
+  if(!clicks||opens>clicks||attempts>clicks||paid>attempts||bank>1||change>1||!value)throw Error('Check counts, positive order values and 0/1 flags. Attempts can exceed recorded opens if tracking fails.');
+  data[key]={clicks,opens,attempts,paid,value,bank,change}
+ }
+ return data
+}
+function fixture(type){
+ let rows=['before,mobile,1500,1350,900,720,1500,0,0','before,desktop,500,450,300,240,1500,0,0'];
+ let after={cart:[850,580,464,0,1],bank:[1350,900,432,1,0],tracking:[850,900,720,0,0],healthy:[1350,900,720,0,0],mixed:[850,580,280,1,1]}[type]
+ return [headers,...rows,'after,mobile,1500,'+after.slice(0,3).join(',')+',1500,'+after.slice(3).join(','),'after,desktop,500,450,300,240,1500,0,0'].join('\n')
+}
+function totals(data,w){
+ let a=data[w+'_mobile'],b=data[w+'_desktop']
+ return Object.fromEntries(['clicks','opens','attempts','paid'].map(k=>[k,a[k]+b[k]]))
+}
+function diagnose(data){
+ let before=totals(data,'before'),after=totals(data,'after')
+ let segment=['mobile','desktop'].map(device=>{
+ let p=data['before_'+device],q=data['after_'+device]
+ let gap=q.clicks*p.opens/p.clicks-q.opens,short=q.clicks*p.paid/p.clicks-q.paid
+ let payLoss=p.attempts&&q.attempts?p.paid/p.attempts-q.paid/q.attempts:0
+ return {device,gap,short,payLoss,drop:gap/q.clicks,thin:Math.min(p.clicks,q.clicks)<200,bank:q.bank,change:q.change,missing:q.attempts>q.opens,revenue:short*q.value}
+ }).sort((a,b)=>b.drop-a.drop)
+ let top=segment[0],low=segment.some(x=>x.thin),bank=segment.some(x=>x.bank),pay=segment.some(x=>x.payLoss>=.08),opening=top.drop>=.05,tracking=segment.some(x=>x.missing)||(opening&&Math.abs(top.short)<1)
+ let route=low?'thin':bank&&(opening||tracking)?'mixed':tracking?'tracking':bank&&pay?'bank':bank||pay?'mixed':opening&&top.change?'cart':opening||segment.some(x=>x.short>5)?'unknown':'healthy'
+ return {before,after,segment,top,route,loss:Math.max(0,Math.round(segment.reduce((v,x)=>v+x.revenue,0))),bank,pay,opening,tracking,low}
+}
+function localClick(fault,bypass,device,i){
+ let blocked=fault&&!bypass&&device==='mobile'&&i%10<6
+ if(typeof document==='undefined')return !blocked
+ const btn=document.createElement('button');let ok=false
+ btn.addEventListener('click',e=>{if(blocked)e.stopImmediatePropagation()})
+ btn.addEventListener('click',()=>{ok=true})
+ btn.click();return ok
+}
+function paired(fault,device){
+ let runs=Array.from({length:10},(_,i)=>[localClick(fault,false,device,i),localClick(fault,true,device,i)])
+ return {runs,first:runs.filter(r=>r[0]).length,second:runs.filter(r=>r[1]).length}
+}
+function canStart(f){
+ return !!(f.route==='cart'&&!f.imported&&f.permission&&f.fallback&&f.device==='mobile'&&f.pair&&f.pair.second===10&&f.pair.first<f.pair.second&&f.recommendation===0)
+}
+function compare(n,mode,price){
+ if(![500,1000].includes(n)||!['standard','flat','harm'].includes(mode))throw Error('Invalid trial configuration')
+ // Matched synthetic cohorts repeat the same 100 visitor profiles, with a deterministic permutation.
+ let groups=[0,1].map(t=>{
+ let opens=0,paid=0
+ for(let i=0;i<n;i++){
+  let v=(i*37+11)%100
+  let exits=v<16&&(!t||mode==='flat')
+  if(exits)continue
+  opens++;if(v<(mode==='harm'&&t?28:48))paid++
+ }
+ return {opens,paid,amount:paid*price}
+ })
+ let [a,b]=groups
+ return {n,mode,a,b,delta:b.paid-a.paid,gross:b.amount-a.amount,lift:100*(b.paid-a.paid)/n}
+}
+// END LAB ENGINE
+const navy='#112b50',blue='#305eff',green='#008363',muted='#546987',red='#bf472f'
+const fmt=n=>Math.round(n).toLocaleString('en-IN'),rupees=n=>'₹'+fmt(n),pc=(a,b)=>b?+(a/b*100).toFixed(1)+'%':'—'
+function chart(d){
+ let out='<svg role="img" aria-label="Comparison of checkout stages" viewBox="0 0 720 190" font-family="Avenir Next,Arial">'
+ let text=(x,y,v,color=navy,w=500)=>out+='<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="15" font-weight="'+w+'">'+v+'</text>'
+ let bar=(x,y,w,h,c)=>out+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'"/>'
+ text(0,18,'Checkout stage',muted);text(484,18,'Usual',muted);text(569,18,'Now',blue);text(646,18,'Change',muted)
+ ;['clicks','opens','attempts','paid'].forEach((k,i)=>{
+ let a=d.before[k],b=d.after[k],y=52+40*i,scale=290/Math.max(d.before.clicks,d.after.clicks)
+ text(0,y,['Checkout clicks','Checkout opens','Payment attempts','Paid orders'][i],navy,600)
+ bar(155,y-15,a*scale,7,'#b5caff');bar(155,y-5,b*scale,8,blue)
+ text(484,y,fmt(a));text(569,y,fmt(b),navy,700);text(646,y,(b>a?'+':'')+fmt(b-a),a>b?red:a<b?green:muted,600)
+ })
+ return out+'</svg>'
+}
+function product(){
+ return `<svg role="img" aria-label="Aarohi forest green canvas tote with leather handles" viewBox="0 0 320 210"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f3eee1"/><stop offset="1" stop-color="#dfd4c1"/></linearGradient><linearGradient id="cloth" x2="1" y2="0"><stop stop-color="#12372e"/><stop offset=".2" stop-color="#315d4d"/><stop offset=".85" stop-color="#264b3f"/><stop offset="1" stop-color="#102f28"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+ <rect width="320" height="210" rx="9" fill="url(#bg)"/><path fill="#fff" opacity=".32" d="M0 0H126L0 153ZM152 0H192L21 210H0V186Z"/>
+ <ellipse cx="164" cy="186" rx="87" ry="8" fill="#473725" opacity=".3" filter="url(#shadow)"/>
+ <path d="M136 79C134 11 202 9 198 76" stroke="#75482d" stroke-width="9" fill="none"/>
+ <path d="M90 63Q160 69 225 63L236 178Q235 190 164 188L91 185Q80 184 82 173Z" fill="url(#cloth)"/>
+ <path d="M90 75Q160 80 225 75M96 178L222 180" stroke="#a7b8a4" opacity=".7" stroke-dasharray="2 2" fill="none"/>
+ <path d="M122 96V61C122 5 186 5 186 61V96" stroke="#ac754d" stroke-width="10" fill="none"/><g fill="#efcd92"><circle cx="122" cy="88" r="2"/><circle cx="186" cy="88" r="2"/></g>
+ <text x="158" y="138" font-size="14" fill="#f8edd0" text-anchor="middle" font-family="Georgia" letter-spacing="3">AAROHI</text></svg>`
+}
+const $=id=>document.getElementById(id)
+const routeName={cart:'Cart conflict suspected',bank:'Issuer decline pattern',tracking:'Tracking mismatch',healthy:'No material regression',mixed:'Conflicting evidence',thin:'Too little evidence',unknown:'Unexplained change'}
+const referral={cart:'Ask the owner for a safe, isolated replay before changing anything.',bank:'Ask payment operations to verify issuer health. A route change may not resolve an issuer outage.',tracking:'Reconcile captured orders with checkout-open events. Hold the financial estimate.',healthy:'Keep the current setup. No action is justified.',mixed:'Ask payments and storefront teams to isolate the two signals before making changes.',thin:'Wait for at least 200 clicks per device in each window.',unknown:'Check campaign mix, versions and server events. Do not infer an app fault.'}
+let kind='cart',data,d,phase,tab=0,basket,device,permission,fallback,pair,recommendation,n,result,audit=[],reviews=[],vote='',saved=false,notice='',timer=[],auto=false,playing=false,flag=false,storeOK=false
+try{reviews=JSON.parse(localStorage.getItem('doctor3')||'[]').filter(x=>flags.includes(x.type)&&['helpful','wrong'].includes(x.vote)).slice(-30)}catch{}
+function note(action,extra={}){audit.unshift({time:new Date().toISOString(),action,kind,...extra})}
+function saveFile(name,body,type='text/plain'){
+ let url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function csv(){saveFile('incident.csv',fixture(flags.includes(kind)?kind:'cart'),'text/csv')}
+function logFile(){saveFile('doctor-history.json',JSON.stringify({simulated:true,audit,reviews},null,2),'application/json')}
+async function readCSV(input){
+ const f=input.files[0];input.value='';if(!f||flag||playing)return
+ try{if(f.size>12000)throw Error('Use the four-row template under 12 KB.');const x=parseCSV(await f.text());if(!flag&&!playing)loadCase('upload',x)}catch(e){$('error').textContent=e.message}
+}
+function stop(){playing=false;timer.forEach(clearTimeout);timer=[];if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+function loadCase(k,x){
+ if(flag)return
+ if(!auto)stop()
+ kind=k;data=x||parseCSV(fixture(kind));d=diagnose(data);phase='start';device='mobile';tab=0;basket='cart';pair=null;result=null;n=500;permission=fallback=true;vote='';notice='';saved=false;recommendation=3;storeOK=false
+ $('error').textContent='';note('Opened incident',{counts:data});render()
+}
+const ready=()=>canStart({route:d.route,imported:kind==='upload',permission,fallback,device:d.top.device,pair,recommendation})
+function move(a){
+ if(!auto&&playing)stop()
+ if(a.startsWith('tab'))tab=Number(a.slice(3))
+ if(a==='device'){device=device==='mobile'?'desktop':'mobile';basket='cart'}
+ if(a==='inject'&&!flag){loadCase('cart');return}
+ if(a==='retry')basket='cart'
+ if(a==='backup'&&basket==='blocked'&&fallback){basket='open';note('Used alternate path')}
+ if(a==='tap'&&kind!=='upload'){
+  let opened=localClick(['cart','mixed'].includes(kind),flag,device,0)
+  basket=opened?'open':'blocked';if(flag&&opened&&device==='mobile')storeOK=true
+  note('Storefront tap',{device,opened,bypass:flag})
+ }
+ if(a==='pay'&&basket==='open'){basket=['bank','mixed'].includes(kind)&&device==='mobile'?'declined':'paid';note('Mock payment '+basket,{device})}
+ if(a==='investigate'&&phase==='start'){
+  recommendation=predict([+d.opening,d.top.change,0,+d.bank,+d.tracking])
+  phase=d.route==='cart'&&kind!=='upload'?'replay':'refer';note('Compared segments',{route:d.route,model:recommendation})
+ }
+ if(['replay','quiet'].includes(a)&&phase==='replay'){
+  pair=paired(a==='replay'&&kind==='cart',d.top.device)
+  recommendation=predict([+d.opening,d.top.change,+(pair.second>pair.first),+d.bank,+d.tracking])
+  phase=ready()?'approve':'refer';note('Ran paired click test',{pair,model:recommendation})
+ }
+ if(phase==='approve'){
+  if(a==='cap')n=n===500?1000:500
+  if(a==='permission')permission=!permission
+  if(a==='fallback')fallback=!fallback
+  if(a==='approve'&&ready()){
+   flag=true;phase='run';basket='cart';device='mobile';note('Owner enabled temporary bypass',{n,permission,fallback})
+   autoExpire()
+  }
+ }
+ if(a==='refer'&&['approve','refer','replay'].includes(phase)){phase='draft';note('Draft created locally')}
+ if(flag&&['stop','mismatch','expiry'].includes(a)){flag=false;phase='stopped';notice={stop:'Owner stopped the trial',mismatch:'Price mismatch detected',expiry:'Two-hour limit reached'}[a];basket='cart';clearTimeout(expiry);note(notice+' • restored original setting')}
+ if(phase==='run'&&storeOK&&['standard','flat','harm'].includes(a)){
+  let test=compare(n,a,1500);flag=false;clearTimeout(expiry);basket='cart'
+  if(test.gross<0){phase='stopped';notice='Lower paid value per shopper. No lift booked';note('Safety stop and restore',{test})}
+  else{phase='result';result=test;note('Sample cap reached. Restored settings',{result})}
+ }
+ if(['helpful','wrong'].includes(a)&&!vote&&flags.includes(kind)&&['result','stopped','draft'].includes(phase)){
+  vote=a;reviews.push({type:kind,vote});reviews=reviews.slice(-30);note('Merchant review • '+a)
+  try{localStorage.setItem('doctor3',JSON.stringify(reviews));saved=true}catch{}
+ }
+ if(a==='export')logFile()
+ render()
+}
+let expiry
+function autoExpire(){clearTimeout(expiry);expiry=setTimeout(()=>move('expiry'),7200000)}
+function tour(){
+ if(playing){stop();render();return}
+ if(flag)return
+ playing=true;auto=true;loadCase('cart');auto=false
+ const actions=['tap','investigate','replay','approve','tap','pay','standard','tab2']
+ const narrate=()=>{if($('voice').checked&&'speechSynthesis' in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance($('guide').textContent);u.lang='en-IN';window.speechSynthesis.speak(u)}}
+ narrate()
+ actions.forEach((a,i)=>timer.push(setTimeout(()=>{auto=true;move(a);auto=false;narrate()},10000*(i+1))))
+ timer.push(setTimeout(()=>{stop();render()},90000))
+}
+const btn=(id,v,style='',disabled=false)=>`<button class="${style}" onclick="move('${id}')" ${disabled?'disabled':''}>${v}</button>`
+const metric=(name,value,sub,cls='')=>`<div class="metric"><small>${name}</small><strong class="${cls}">${value}</strong><small>${sub}</small></div>`
+function shop(){
+ const outcome={cart:'Your tote is ready. Try the checkout button below.',blocked:'The upsell intercepted the tap. The payment screen did not open.',open:'Checkout opened. Your basket total is unchanged.',declined:'Checkout opened, but the simulated bank declined payment.',paid:'Payment confirmed in the sandbox. No real charge.'}
+ if(kind==='upload')return '<aside class="panel"><h2>Read-only investigation</h2><p class="body">These counts describe another checkout. Local replay and approval are unavailable.</p><p class="body">Return to a sample incident to experiment safely.</p></aside>'
+ return `<aside class="panel store"><div class="flex"><b class="brand">AAROHI</b><span class="push">${btn('device',device==='mobile'?'Mobile ⇄':'Desktop ⇄')}</span></div>${product()}<h2>The everyday tote</h2><small>Forest green &nbsp; / &nbsp; Cotton canvas &nbsp; / &nbsp; Qty 1</small><div class="flex"><span class="price">₹1,500</span><span class="push pill ${flag&&device==='mobile'?'success':'msg'}">${flag&&device==='mobile'?'Trial path':'Original path'}</span></div><div class="msg ${['open','paid'].includes(basket)?'success':['blocked','declined'].includes(basket)?'warn':''}" aria-live="polite">${outcome[basket]}</div>${basket==='open'?btn('pay','Pay ₹1,500 · Simulation','buy'):basket==='paid'||basket==='declined'?btn('retry','Back to bag'):btn('tap',basket==='blocked'?'Retry checkout':'Checkout →','buy')}${basket==='blocked'&&fallback?btn('backup','Use alternate checkout'):''}<small>Manual test taps are separate from the historical funnel and trial sample.</small>${kind==='healthy'?btn('inject','Inject an upsell conflict'):''}</aside>`
+}
+function diagnosis(){
+ const q=d.after,p=d.before
+ return `<section class="panel"><div class="flex"><h2>Checkout funnel</h2><small class="push">Matched 2-hour windows</small></div><div class="metrics">${metric('Paid orders',fmt(q.paid),'Usual '+fmt(p.paid))}${metric('Paid per click',pc(q.paid,q.clicks),'Usual '+pc(p.paid,p.clicks),'ink')}${metric('Payment success',pc(q.paid,q.attempts),'Usual '+pc(p.paid,p.attempts),'green')}</div>${chart(d)}<div class="msg">${d.low||d.tracking?'Estimate withheld until the data is reliable.':rupees(d.loss)+' estimated order value at risk, adjusted for clicks by device. No recovery claimed.'}</div></section>`
+}
+async function explain(){
+ const panel=$('explanation')
+ if(!panel)return
+ const facts={diagnosis:routeName[d.route],before:d.before,after:d.after,device:d.top.device,missingOpens:Math.round(d.top.gap),bankSignal:d.bank,trackingMismatch:d.tracking,pairedTest:pair?[pair.first,pair.second]:null}
+ panel.textContent='Checking for an installed browser model…'
+ let session
+ try{
+  if(!window.LanguageModel||await window.LanguageModel.availability()!=='available')throw Error()
+  session=await window.LanguageModel.create()
+  const answer=await session.prompt('You are a merchant analyst. In 50 English words, explain one observed change and one competing explanation using only this simulated JSON. Never propose a write, say a cause is proven or calculate recovery. '+JSON.stringify(facts))
+  if(!answer.trim())throw Error()
+  panel.textContent='On-device AI draft · check against the data. '+answer.slice(0,750)
+ }catch{
+  panel.textContent='Local model unavailable. Rule summary • '+routeName[d.route]+'. '+(pair?'Paired opens were '+pair.first+' vs '+pair.second+' out of 10. ':d.top.device+' accounts for '+fmt(Math.max(0,d.top.gap))+' missing opens versus the prior rate. ')+referral[d.route]
+ }finally{session?.destroy?.()}
+}
+function evidence(){
+ let seg=d.segment.map(s=>`<tr><td>${s.device}</td><td>${(s.drop*100).toFixed(1)} pp</td><td>${(s.payLoss*100).toFixed(1)} pp</td><td>${s.change?'Yes':'No'}</td></tr>`).join('')
+ return `<div class="wide"><table><tr><th>Device</th><th>Open rate drop</th><th>Payment rate drop</th><th>Cart edit</th></tr>${seg}</table></div><p class="foot">pp = percentage points. Bank alert ${d.bank?'present':'absent'}. The model suggests ${['a cart fault','a bank issue','a tracking issue','holding for evidence'][recommendation]}. Rules control eligibility.</p><button onclick="explain()">Explain on device</button><p id="explanation" class="body" aria-live="polite">Uses an installed browser model if available. Otherwise shows a rule summary. No actions can be triggered.</p>`
+}
+function decision(){
+ let state='',actions='',head=routeName[d.route],prior=reviews.filter(x=>x.type===kind)
+ if(phase==='start'){head='Where did shoppers leave?';state='Compare the first drop across devices, then check payment health and event quality.';actions=btn('investigate','Investigate →','primary hint')}
+ if(phase==='replay'){state='A recent cart change coincides with fewer opens on '+d.top.device+'. Test the same basket with and without the upsell.';actions=btn('replay','Run paired test','primary hint')+btn('quiet','Try inconclusive result')+btn('refer','Refer')}
+ if(phase==='approve'){head='Test a mobile-only bypass';state='Replay opened '+pair.first+'/10 original carts and '+pair.second+'/10 bypassed carts. Change only the upsell. Expire at two hours or the sample cap. Both groups keep an alternative checkout route.';actions=btn('cap',fmt(n)+' per group ⇄')+btn('permission',permission?'Owner ✓':'Owner missing')+btn('fallback',fallback?'Fallback ✓':'No fallback')+btn('approve','Approve trial','primary',!ready())+btn('refer','Decline')}
+ if(phase==='run'){head='Temporary bypass active';state=storeOK?'The mobile checkout opened. Compare the simulated cohorts or test a safety stop.':'Retry mobile checkout in the storefront to verify the change before comparing groups.';actions=btn('standard','Measure lift','primary',!storeOK)+btn('flat','No lift','',!storeOK)+btn('harm','Lower sales','',!storeOK)+btn('mismatch','Price mismatch','danger')+btn('stop','Stop and restore','danger')}
+ if(phase==='result'){head='Trial complete • original setting restored';state=`<div class="metrics">${metric('Original',result.a.paid+' paid',n+' shoppers')}${metric('Bypass',result.b.paid+' paid',n+' shoppers')}${metric('Extra value',rupees(result.gross),result.delta+' more orders','green')}</div>${result.lift.toFixed(1)} percentage points of simulated lift. Gross value excludes refunds, returns and lost upsells. The two cohorts use matched fictional profiles.`}
+ if(phase==='stopped'){head='Original path restored';state=notice+'. No recovery claim.'}
+ if(phase==='refer'){state=pair?'No improvement on replay. Keep checkout unchanged.':referral[d.route];actions=btn('refer','Prepare handoff','primary')}
+ if(phase==='draft'){head='Draft for '+(d.route==='bank'?'payments operations':d.route==='tracking'?'analytics':'store support');state=routeName[d.route]+'. '+(pair?'Replay '+pair.first+'/10 vs '+pair.second+'/10. Review the evidence and owner decision.':referral[d.route])+' Nothing sent.';actions=btn('export','Download evidence')}
+ if(['result','stopped','draft'].includes(phase)&&kind!=='upload')actions+=vote?'<small>Feedback stored '+(saved?'in this browser':'in memory')+'. No automatic retraining.</small>':btn('helpful','Helpful')+btn('wrong','Needs review')
+ return `<section class="panel"><div class="flex"><h2>${head}</h2><span class="push pill ${flag?'success':'msg'}">${flag?'Trial active':'No live writes'}</span></div><div class="body">${state}</div><div class="actions">${actions}</div>${phase!=='start'?'<details '+(phase==='replay'?'open':'')+'><summary>Evidence and model reasoning</summary>'+evidence()+'</details>':''}${prior.length?'<small>Similar demo cases • '+prior.filter(x=>x.vote==='helpful').length+' of '+prior.length+' rated helpful. '+(prior.some(x=>x.vote==='wrong')?'Review the earlier disagreement.':'')+'</small>':''}</section>`
+}
+function render(){
+ let guide=phase==='start'?(basket==='blocked'?'The mobile tap failed before payment. Investigate where the funnel changed.':'Meera is deciding whether to pause her sale. Test the shopper journey, then investigate the merchant data.'):phase==='replay'?'Desktop held steady. Run the same mobile cart twice to check whether the upsell is responsible.':phase==='approve'?'Bypassing the upsell restored all ten opens. Review the owner permission, fallback and trial size.':phase==='run'?(basket==='paid'?'The test order went through. Compare both groups to estimate what the intervention changed.':storeOK?'The shopper reached checkout. Try the simulated payment.':'Meera approved the bypass. Retry the same mobile basket.'):phase==='result'?(vote?'Your review is visible on the next similar case. It never changes permissions.':'The trial is over. Compare the extra orders with the original shortfall before claiming recovery.'):phase==='stopped'?'The safety stop restored the original setting. Review the event history.':'Store edits are blocked. Review the evidence or prepare a handoff.'
+ if(kind!=='cart'&&phase==='start')guide='Try the storefront and investigate this incident. A bank decline, missing event or healthy checkout needs a different response.';if(kind==='upload')guide='Read-only import. Review the funnel and identify the team that should investigate.'
+ $('guide').innerHTML='<b>Merchant lab</b> &nbsp; '+guide
+ $('scenario').value=kind;$('scenario').disabled=flag||playing;$('file').disabled=flag||playing;$('reset').disabled=flag;$('tour').disabled=flag&&!playing;$('tour').textContent=playing?'Stop tour':'Play 90s tour'
+ $('tabs').innerHTML=['Investigation','Evidence','History ('+audit.length+')'].map((l,i)=>btn('tab'+i,l,i===tab?'selected':'')).join('')
+ let items=audit.map(a=>'<li>'+a.time.slice(11,19)+' UTC &nbsp; '+a.action+' · '+a.kind+'</li>').join('')
+ $('main').innerHTML=tab===0?'<div class="grid">'+shop()+'<div class="board">'+(phase==='start'?diagnosis()+decision():decision()+diagnosis())+'</div></div>':tab===1?'<section class="panel"><h2>Evidence by device</h2>'+evidence()+(pair?'<p>Paired replay, original path (✓ opens, × blocked)</p><h2>'+pair.runs.map(r=>r[0]?'✓':'×').join(' ')+'</h2><p>Bypass path opened '+pair.second+' out of ten.</p>':'')+'<p class="body">Signals are compared at the device level. We hold for low volume, mismatched telemetry or conflicting bank evidence. The classifier uses synthetic counts. Imported rows can never trigger a change.</p></section>':'<section class="panel"><div class="flex"><h2>Session history</h2>'+btn('export','Download log ↓')+'</div><ol id="trace">'+items+'</ol><small>Only the last 30 sample ratings persist locally. Events and imported counts remain in tab memory.</small></section>'
+ if(tab!==0)$('main').innerHTML+='<div class="actions">'+btn('tab0','Return to incident','primary')+(flag?btn('stop','Stop and restore','danger'):'')+'</div>'
+}
+loadCase('cart')
+</script></html>
