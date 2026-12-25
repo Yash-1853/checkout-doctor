@@ -1,6 +1,6 @@
 # What would change the launch decision?
 
-Proposed research only. No merchants have been interviewed. The lab uses simulated data.
+Public research is complete in [Research.pdf](Research.pdf#page=6) and [MerchantEvidence.csv](MerchantEvidence.csv). The following is a future pilot plan. No merchants have been interviewed. The lab uses simulated data.
 
 ## Start with incidents
 

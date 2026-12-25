@@ -2,11 +2,19 @@
 
 **Meera is deciding whether to pause a sale.** Her store received 2,000 checkout clicks, just as usual. Payment success is still 80%. Why did 256 fewer shoppers pay?
 
-A proposed Agent Studio workflow for Indian Shopify merchants using Magic Checkout. Independent concept by Yash Agrawal, IIM Bangalore. All customers, incidents and outcomes are simulated.
+A proposed Agent Studio workflow for Indian Shopify merchants using Magic Checkout. Independent concept by Yash Agrawal, IIM Bangalore. All demo customers, incidents and outcomes are simulated. Public merchant reports are separately attributed.
 
 **[Download the complete reviewer kit](https://github.com/Yash-1853/checkout-doctor/archive/refs/heads/main.zip)** · [Original dashboard video](demo.mp4) · [One-page product note](ProductNote.pdf) · [Original flows](Flows.pdf)
 
 Extract the ZIP and open **index.html**. Choose **Launch checkout lab** and **Play 90s tour**. For narration, enable **Read aloud** before playback. Prefer to explore? Follow the outlined action or interrupt the tour at any step. No installation or API key is required. GitHub displays HTML source, so open the downloaded file locally.
+
+## What public merchant reports changed
+
+[Research.pdf, pages 6–8](Research.pdf#page=6) · [20 coded Shopify reviews](MerchantEvidence.csv)
+
+One merchant could not tell when checkout broke. Another reported different test and live behaviour. Eight reviews mention a specific support or integration wait. Five have similar wording on one date. Treating those five as one leaves four delay reports in 16 records. No review confirms an upsell as the cause.
+
+Start by locating the last successful checkout and reproducing the live path. A second tap or a native Shopify completion may explain a missing Magic Checkout open. Reconcile paid orders before estimating loss. These are proposed production checks. The lab illustrates a narrower simulated conflict.
 
 ## Try the connected storefront
 
